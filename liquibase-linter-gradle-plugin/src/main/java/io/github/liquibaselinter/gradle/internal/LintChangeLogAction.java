@@ -115,12 +115,7 @@ public abstract class LintChangeLogAction implements WorkAction<LintChangeLogPar
     }
 
     private static URLClassLoader projectClassLoader(LintChangeLogParameters parameters) {
-        URL[] urls = parameters
-            .getClasspath()
-            .getFiles()
-            .stream()
-            .map(LintChangeLogAction::toUrl)
-            .toArray(URL[]::new);
+        URL[] urls = parameters.getClasspath().getFiles().stream().map(LintChangeLogAction::toUrl).toArray(URL[]::new);
         // No parent: changelogs must only be looked up in the project classpath, not in the linter's one
         return new URLClassLoader(urls, null);
     }
@@ -194,8 +189,10 @@ public abstract class LintChangeLogAction implements WorkAction<LintChangeLogPar
      * the database it parses for, so parsing for any one database would hide the changesets meant for the others
      * from the rules. Without a database, every changeset is kept.
      */
-    private static DatabaseChangeLog parseChangeLog(String changeLogFile, ResourceAccessor resourceAccessor)
-        throws LiquibaseException {
+    private static DatabaseChangeLog parseChangeLog(
+        String changeLogFile,
+        ResourceAccessor resourceAccessor
+    ) throws LiquibaseException {
         ChangeLogParser parser = ChangeLogParserFactory.getInstance().getParser(changeLogFile, resourceAccessor);
         DatabaseChangeLog databaseChangeLog = parser.parse(changeLogFile, new ChangeLogParameters(), resourceAccessor);
         LOGGER.info("Parsed changelog file '{}'", changeLogFile);

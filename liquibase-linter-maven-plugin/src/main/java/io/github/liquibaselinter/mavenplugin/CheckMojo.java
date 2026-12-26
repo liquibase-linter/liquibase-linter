@@ -154,8 +154,10 @@ public class CheckMojo extends AbstractMojo {
      * the database it parses for, so parsing for any one database would hide the changesets meant for the others
      * from the rules. Without a database, every changeset is kept.
      */
-    private static DatabaseChangeLog parseChangeLog(String changeLogFile, ResourceAccessor resourceAccessor)
-        throws LiquibaseException {
+    private static DatabaseChangeLog parseChangeLog(
+        String changeLogFile,
+        ResourceAccessor resourceAccessor
+    ) throws LiquibaseException {
         ChangeLogParser parser = ChangeLogParserFactory.getInstance().getParser(changeLogFile, resourceAccessor);
         DatabaseChangeLog databaseChangeLog = parser.parse(changeLogFile, new ChangeLogParameters(), resourceAccessor);
         Scope.getCurrentScope()
