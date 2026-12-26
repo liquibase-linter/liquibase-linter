@@ -4,11 +4,13 @@ import static com.soebes.itf.extension.assertj.MavenExecutionResultAssert.assert
 
 import com.soebes.itf.jupiter.extension.MavenGoal;
 import com.soebes.itf.jupiter.extension.MavenJupiterExtension;
+import com.soebes.itf.jupiter.extension.MavenRepository;
 import com.soebes.itf.jupiter.extension.MavenTest;
 import com.soebes.itf.jupiter.extension.SystemProperty;
 import com.soebes.itf.jupiter.maven.MavenExecutionResult;
 
 @MavenJupiterExtension
+@MavenRepository
 class CheckMojoIT {
 
     @MavenTest
