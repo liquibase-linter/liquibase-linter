@@ -122,8 +122,12 @@ class RuleRunner {
         }
     }
 
-    private void handleViolation(DatabaseChangeLog databaseChangeLog, ChangeSet changeSet, String rule, String message)
-        throws ChangeLogLintingException {
+    private void handleViolation(
+        DatabaseChangeLog databaseChangeLog,
+        ChangeSet changeSet,
+        String rule,
+        String message
+    ) throws ChangeLogLintingException {
         if (isIgnored(rule, changeSet)) {
             reportItems.add(ReportItem.ignored(databaseChangeLog, changeSet, rule, message));
         } else if (config.isFailFast()) {

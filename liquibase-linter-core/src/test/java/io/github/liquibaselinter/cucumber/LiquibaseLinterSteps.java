@@ -60,8 +60,10 @@ public class LiquibaseLinterSteps {
     }
 
     @Given("rule {string} is enabled with the configuration")
-    public void ruleIsEnabledWithTheFollowingConfiguration(String ruleName, Map<String, String> ruleConfiguration)
-        throws IOException {
+    public void ruleIsEnabledWithTheFollowingConfiguration(
+        String ruleName,
+        Map<String, String> ruleConfiguration
+    ) throws IOException {
         String configurationContent =
             """
             {
@@ -107,15 +109,19 @@ public class LiquibaseLinterSteps {
     }
 
     @Given("the main XML changelog file {string} contains changesets")
-    public void mainChangelogFileWithNameContainsChangeSets(String changelogFileName, String changelogContent)
-        throws IOException {
+    public void mainChangelogFileWithNameContainsChangeSets(
+        String changelogFileName,
+        String changelogContent
+    ) throws IOException {
         databaseChangeLog = changelogFileName;
         changelogFileWithNameContainsChangesets(changelogFileName, changelogContent);
     }
 
     @Given("the additional XML changelog file {string} contains changes")
-    public void changelogFileWithNameContainsChanges(String changelogFileName, String changesContent)
-        throws IOException {
+    public void changelogFileWithNameContainsChanges(
+        String changelogFileName,
+        String changesContent
+    ) throws IOException {
         String changeSetsContent = String.format(
             "<changeSet id=\"%s\" author=\"tester\">%n%s%n</changeSet>",
             UUID.randomUUID(),
@@ -125,8 +131,10 @@ public class LiquibaseLinterSteps {
     }
 
     @Given("the additional XML changelog file {string} contains changesets")
-    public void changelogFileWithNameContainsChangesets(String changelogFileName, String changelogContent)
-        throws IOException {
+    public void changelogFileWithNameContainsChangesets(
+        String changelogFileName,
+        String changelogContent
+    ) throws IOException {
         Path changelogPath = tempDirectory.resolve(changelogFileName);
         if (changelogPath.getParent() != null) {
             Files.createDirectories(changelogPath.getParent());
